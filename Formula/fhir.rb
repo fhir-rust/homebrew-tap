@@ -1,5 +1,5 @@
 class Fhir < Formula
-  desc "Fake FHIR data on the command line: resources and message Bundles"
+  desc "Fake FHIR data on the command-line: resources and message Bundles"
   homepage "https://github.com/fhir-rust/fhir-rust"
   version "0.2.0"
   license any_of: [
