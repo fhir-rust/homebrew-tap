@@ -10,11 +10,16 @@ permissions:
 
 jobs:
   install:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel, ubuntu-latest]
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install and test from this checkout
         run: |
+          if [ -d /home/linuxbrew ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
           brew tap fhir-rust/tap "$GITHUB_WORKSPACE"
           brew trust fhir-rust/tap || true
           brew install fhir
