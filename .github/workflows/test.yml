@@ -1,0 +1,23 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install and test from this checkout
+        run: |
+          brew tap fhir-rust/tap "$GITHUB_WORKSPACE"
+          brew trust fhir-rust/tap || true
+          brew install fhir
+          brew test fhir
+          brew audit --formula fhir-rust/tap/fhir
+          fhir fake -s 1 Patient | head -5
