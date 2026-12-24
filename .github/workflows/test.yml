@@ -22,7 +22,11 @@ jobs:
           if [ -d /home/linuxbrew ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
           brew tap fhir-rust/tap "$GITHUB_WORKSPACE"
           brew trust fhir-rust/tap || true
-          brew install fhir
+          # Without a bottle Homebrew counts this as a build from source, and
+          # refuses it on a Mac whose Command Line Tools are out of date.
+          set -o pipefail
+          brew install fhir 2>&1 | tee install.log
+          grep -q Pouring install.log
           brew test fhir
           brew audit --formula fhir-rust/tap/fhir
           fhir fake -s 1 Patient | head -5

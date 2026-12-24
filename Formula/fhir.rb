@@ -7,6 +7,14 @@ class Fhir < Formula
     "OGL-UK-3.0", "CC-BY-SA-4.0"
   ]
 
+  bottle do
+    root_url "https://github.com/fhir-rust/homebrew-tap/releases/download/fhir-0.2.1"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "45854044b4a562ce883cef3144127d7b8e87afbf188bf2032eaab137a293f317"
+    sha256 cellar: :any_skip_relocation, big_sur:       "f53024fc9292df8545e2691a50fe267651e9ecbf2fc2ca4a227b825e7e7aa6b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "3a1a0cbb2f7983e1316fe82829deaff2e0342d6ab6b5931997dc7183b6c678bf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e59e304f19fa626b7c359b48fd89521392b0aa7bf5e7174233f80bf213bd65e2"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/fhir-rust/fhir-rust/releases/download/fhir-cli-v0.2.1/fhir-0.2.1-macos-arm64.tar.gz"
